@@ -13,19 +13,13 @@ class Solution {
         if(head == null || head.next == null) return null;
         ListNode slow = head;
         ListNode fast = head;
-        int middleIdx = 0;
+        ListNode prev = null;
         while(fast != null && fast.next != null){
+            prev = slow;
             slow = slow.next;
             fast = fast.next.next;
-            middleIdx++;
         }
-        ListNode temp = head;
-        int i =0;
-        while(i < middleIdx-1){
-            temp = temp.next;
-            i++;
-        }
-        temp.next = temp.next.next;
+        prev.next = slow.next;
         return head;
     }
 }
