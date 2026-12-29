@@ -1,31 +1,40 @@
-/**
- * Definition for a binary tree node.
- * public class TreeNode {
- *     int val;
- *     TreeNode left;
- *     TreeNode right;
- *     TreeNode() {}
- *     TreeNode(int val) { this.val = val; }
- *     TreeNode(int val, TreeNode left, TreeNode right) {
- *         this.val = val;
- *         this.left = left;
- *         this.right = right;
- *     }
- * }
- */
 class Solution {
-    public void inOrder(TreeNode root, ArrayList<Integer> arr){
-        if(root == null) return;
-        inOrder(root.left,arr);
-        arr.add(root.val);
-        inOrder(root.right,arr);
-    }
-    public boolean isValidBST(TreeNode root) {
-        ArrayList<Integer> arr = new ArrayList<>();
-        inOrder(root, arr);
-        for(int i=1;i<arr.size(); i++){
-            if(arr.get(i)<= arr.get(i-1)) return false;
+
+    static class Twin{
+        long max;
+        long min;
+
+        Twin(long max, long min){
+            this.max = max;
+            this.min = min;
         }
-        return true;
+    }
+
+    boolean flag;
+
+    public boolean isValidBST(TreeNode root){
+        flag = true;
+        maxMin(root);
+        return flag;
+    }
+
+    public Twin maxMin(TreeNode root){
+
+        if(root == null){
+            return new Twin(Long.MIN_VALUE, Long.MAX_VALUE);
+        }
+
+        Twin left = maxMin(root.left);
+        Twin right = maxMin(root.right);
+
+        long max = Math.max(root.val, Math.max(left.max, right.max));
+
+        long min = Math.min(root.val, Math.min(left.min, right.min));
+
+        if(root.val <= left.max) flag = false;
+
+        if(root.val >= right.min) flag = false;
+
+        return new Twin(max,min);
     }
 }
